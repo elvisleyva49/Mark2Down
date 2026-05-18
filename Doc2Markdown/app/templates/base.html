@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc2Markdown</title>
+    <link href="/static/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    <link href="/static/css/animations.css" rel="stylesheet">
+    <link href="/static/css/components.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            height: 32px;
+            width: auto;
+            margin-right: 10px;
+        }
+        @media (max-width: 768px) {
+            .navbar-brand img {
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <img src="/static/images/logo.png" alt="Doc2Markdown Logo">
+                Doc2Markdown
+            </a>
+            <div class="d-flex" id="authButtons">
+                {% if user %}
+                    <span id="userName" class="text-white me-3 align-self-center">Hola, {{ user.username }}</span>
+                    <a href="#" class="btn btn-danger" id="logoutBtn">Cerrar sesión</a>
+                {% else %}
+                    <!-- Botones que se muestran si el usuario NO está autenticado -->
+                    <a href="/login" class="btn btn-light me-2" id="loginBtn">Login</a>
+                    <a href="/register" class="btn btn-warning" id="registerBtn">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.pyc
+docmark.db
+*.db
+.coverage
+.scannerwork/
+models.txt
+gaaa.md
+app.zip
+uploads/
